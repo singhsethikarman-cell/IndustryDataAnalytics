@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Production Line Signal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="note"><b>Dashboard</b> | <a href="pipeline.html">Data handling</a></p>
+<h1>Production Line Signal</h1>
+<p class="note">Multi-stage continuous-flow manufacturing line: Machines 1, 2 and 3 side by side, a combiner, then Machines 4 and 5 in a row. Six outputs are watched. <span id="mode"></span></p>
+<div class="chips"><span class="lab">Allowed range around target:</span>
+<select id="tol"><option value="0.05">within 5%</option><option value="0.1" selected>within 10%</option><option value="0.2">within 20%</option></select></div>
+<div id="msg"></div>
+
+<h2>The headline</h2>
+<div class="kpis" id="kpis"></div>
+
+<h2>The line</h2>
+<p class="note">Each machine shows how much of the model's weight it carries when predicting that stage's outputs.</p>
+<div class="flow" id="flow"></div>
+
+<h2>Watch one output</h2>
+<div class="chips"><span class="lab">Stage:</span><select id="es"><option value="1">Stage 1</option><option value="2">Stage 2</option></select>
+<span class="lab">Measurement:</span><select id="ek"></select></div>
+<div class="plotbox" id="plot"></div><p class="note" id="plotnote"></p><div class="scroll" id="etable"></div>
+
+<h2>All six outputs</h2>
+<div class="scroll" id="mtable"></div>
+
+<h2>What to do</h2>
+<div class="scroll" id="actions"></div>
+
+<h2>Look at any column</h2>
+<div class="chips"><select id="col"></select> <span class="note">1-minute averages</span></div>
+<div class="plotbox" id="colplot"></div>
+
+<p class="src">Data: Multi-stage Continuous-flow Manufacturing Process (Kaggle), 14,088 rows at 1 Hz, 115 columns. Numbers come from the Python package in backend/linelab.</p>
+<script src="app.js"></script>
+</body>
+</html>

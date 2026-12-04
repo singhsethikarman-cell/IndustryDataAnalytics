@@ -1,0 +1,10 @@
+fastapi>=0.110
+uvicorn>=0.29
+numpy>=1.26
+pandas>=2.0
+# for the notebook only:
+matplotlib>=3.8
+jupyterlab>=4.0
+# for the tests only:
+pytest>=8
+httpx>=0.27
